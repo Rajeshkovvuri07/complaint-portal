@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secura - Online Police Complaint Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- Landing View -->
+    <div id="landing-view" class="view active">
+        <nav class="landing-nav glass-nav">
+            <div class="logo">
+                <i class="fa-solid fa-shield-halved logo-icon"></i> 
+                <span class="logo-text">Secura</span>
+            </div>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="landing-theme-toggle" aria-label="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="btn btn-primary btn-glow" id="nav-login-btn">Portal Login</button>
+            </div>
+        </nav>
+
+        <header class="hero">
+            <div class="hero-content fade-in-up">
+                <h1 class="gradient-text">Report Incidents Safely & Securely</h1>
+                <p>The Secura online portal allows citizens to submit and track complaints without visiting the police station, enabling officers to resolve cases efficiently. Our digital portal ensures quick action and complete transparency.</p>
+                <button class="btn btn-primary btn-lg btn-glow" id="hero-cta-btn">Access the Portal <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+            
+            <div class="hero-bg-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+            </div>
+        </header>
+
+        <section class="features">
+            <div class="section-header fade-in-up">
+                <h2>Why Use Our Online Portal?</h2>
+                <p>A fast, reliable, and secure way to communicate with local law enforcement.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card scroll-animate glass-card">
+                    <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+                    <h3>Fast Response</h3>
+                    <p>Submitting online immediately places your complaint in our active queue, reviewed faster than traditional paperwork.</p>
+                </div>
+                <div class="feature-card scroll-animate glass-card" style="transition-delay: 0.1s;">
+                    <div class="feature-icon"><i class="fa-solid fa-user-shield"></i></div>
+                    <h3>Complete Privacy</h3>
+                    <p>We use enterprise-grade security to ensure your identity and incident details remain strictly confidential.</p>
+                </div>
+                <div class="feature-card scroll-animate glass-card" style="transition-delay: 0.2s;">
+                    <div class="feature-icon"><i class="fa-solid fa-route"></i></div>
+                    <h3>Live Tracking</h3>
+                    <p>Track the exact status of your complaint over time—from 'Pending' review to fully 'Resolved'.</p>
+                </div>
+                <div class="feature-card scroll-animate glass-card" style="transition-delay: 0.3s;">
+                    <div class="feature-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                    <h3>Mobile Ready</h3>
+                    <p>Our responsive interface allows you to file complaints directly from your smartphone, right at the scene.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- How to Use Section -->
+        <section class="how-to-use bg-alternate">
+            <div class="section-header fade-in-up">
+                <h2>How to Use Secura</h2>
+                <p>Follow these simple steps directly to resolve your issues effectively.</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card scroll-animate">
+                    <div class="step-num">1</div>
+                    <div class="step-content glass-card">
+                        <h3>Login to Portal</h3>
+                        <p>Access the portal using your credentials by selecting the Citizen role.</p>
+                    </div>
+                </div>
+                <div class="step-card scroll-animate" style="transition-delay: 0.1s;">
+                    <div class="step-num">2</div>
+                    <div class="step-content glass-card">
+                        <h3>Submit Details</h3>
+                        <p>Fill out the comprehensive incident form providing location, contacts, and accurate descriptions.</p>
+                    </div>
+                </div>
+                <div class="step-card scroll-animate" style="transition-delay: 0.2s;">
+                    <div class="step-num">3</div>
+                    <div class="step-content glass-card">
+                        <h3>Officer Review</h3>
+                        <p>A dedicated police official will review your submitted evidence and update the complaint status.</p>
+                    </div>
+                </div>
+                <div class="step-card scroll-animate" style="transition-delay: 0.3s;">
+                    <div class="step-num">4</div>
+                    <div class="step-content glass-card">
+                        <h3>Case Resolution</h3>
+                        <p>Keep track on your Dashboard until your case mark successfully transforms to Resolved.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="landing-footer">
+            <p>&copy; 2026 Secura Police Department. All Rights Reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Login View -->
+    <div id="login-view" class="view hidden">
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+        </div>
+
+        <div class="login-container glass-card fade-in-up">
+            <button class="btn-icon back-btn" id="back-to-landing" title="Back to Home"><i class="fa-solid fa-arrow-left"></i></button>
+            
+            <div class="login-header">
+                <div class="shield-logo">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h2>Secura Portal</h2>
+                <p>Select your role & authenticate</p>
+            </div>
+            
+            <form id="login-form">
+                <!-- Role Selector -->
+                <div class="role-selector">
+                    <input type="radio" id="role-citizen" name="userRole" value="citizen" checked>
+                    <label for="role-citizen" class="role-option">
+                        <i class="fa-solid fa-users"></i> Citizen
+                    </label>
+
+                    <input type="radio" id="role-officer" name="userRole" value="officer">
+                    <label for="role-officer" class="role-option">
+                        <i class="fa-solid fa-user-shield"></i> Officer
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label for="fullName"><i class="fa-solid fa-user"></i> Full Name</label>
+                    <input type="text" id="fullName" placeholder="Enter your full name" required autocomplete="name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword"><i class="fa-solid fa-lock"></i> Security PIN / Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required autocomplete="current-password">
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block btn-glow" style="margin-top: 30px;">Authenticate <i class="fa-solid fa-unlock"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard View -->
+    <div id="dashboard-view" class="view hidden">
+        <aside class="sidebar glass-sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon-small"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3 class="gradient-text">Secura</h3>
+            </div>
+            <ul class="nav-links">
+                <li class="nav-item active" data-target="dashboard-content">
+                    <i class="fa-solid fa-chart-pie"></i> Dashboard
+                </li>
+                
+                <!-- Role Specific Links -->
+                <li class="nav-item role-nav" id="nav-add-complaint" data-target="add-complaint-content">
+                    <i class="fa-solid fa-folder-plus"></i> File Incident
+                </li>
+                <li class="nav-item role-nav" id="nav-track-complaint" data-target="track-complaints-content">
+                    <i class="fa-solid fa-map-location-dot"></i> Track Status
+                </li>
+                <li class="nav-item role-nav" id="nav-view-complaints" data-target="view-complaints-content">
+                    <i class="fa-solid fa-layer-group"></i> View Cases
+                </li>
+                
+                <li class="nav-item" data-target="settings-content">
+                    <i class="fa-solid fa-gear"></i> Settings
+                </li>
+                <li class="nav-item logout" id="logout-btn">
+                    <i class="fa-solid fa-power-off"></i> Logout
+                </li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header glass-nav">
+                <h2><span id="current-page-title" style="font-weight: 700;">Dashboard Overview</span></h2>
+                <div class="user-actions">
+                    <button class="theme-toggle" id="dashboard-theme-toggle" aria-label="Toggle Theme">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <div class="user-profile glass-card user-badge">
+                        <div class="avatar"><i class="fa-solid fa-user" id="user-avatar-icon"></i></div>
+                        <div class="user-info-text">
+                            <span class="user-name" id="logged-in-user-name">Guest</span>
+                            <small class="user-role-badge gradient-text" id="logged-in-user-role">Citizen</small>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                
+                <!-- Dashboard Home Content -->
+                <div id="dashboard-content" class="content-section active">
+                    
+                    <div class="welcome-banner fade-in-up">
+                        <h2 id="dashboard-welcome-msg" style="font-size: 2rem;">Welcome back, User!</h2>
+                        <p>Manage your incidents and monitor critical updates in the Secura centralized system.</p>
+                    </div>
+
+                    <div class="fade-in-up mt-40" style="animation-delay: 0.1s;">
+                        <h3 style="margin-bottom: 20px;">System Overview</h3>
+                        <div class="stats-grid">
+                            <div class="stat-card glass-card">
+                                <div class="stat-icon bg-gradient-blue"><i class="fa-solid fa-file-invoices"></i></div>
+                                <div class="stat-info">
+                                    <h3>Total Filed</h3>
+                                    <p id="stat-total">0</p>
+                                </div>
+                            </div>
+                            <div class="stat-card glass-card">
+                                <div class="stat-icon bg-gradient-orange"><i class="fa-solid fa-clock"></i></div>
+                                <div class="stat-info">
+                                    <h3>Pending</h3>
+                                    <p id="stat-pending">0</p>
+                                </div>
+                            </div>
+                            <div class="stat-card glass-card" id="resolved-stat-card">
+                                <div class="stat-icon bg-gradient-green"><i class="fa-solid fa-check-double"></i></div>
+                                <div class="stat-info">
+                                    <h3>Resolved</h3>
+                                    <p id="stat-resolved">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="fade-in-up mt-40" style="animation-delay: 0.2s;">
+                        <h3 style="margin-bottom: 20px;">Quick Actions</h3>
+                        <div class="shortcuts-grid" id="shortcuts-container">
+                            <!-- Populated by JS based on role -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Complaint Content -->
+                <div id="add-complaint-content" class="content-section hidden">
+                    <div class="card glass-card fade-in-up">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-file-shield" style="color: var(--brand-primary); margin-right: 10px;"></i> Register New Incident</h3>
+                        </div>
+                        <div class="card-body">
+                            <form id="add-complaint-form">
+                                <div class="form-row">
+                                    <div class="form-group half input-glass">
+                                        <label for="c-name">Verified Name</label>
+                                        <input type="text" id="c-name" required placeholder="Enter full name" readonly style="opacity: 0.7; cursor: not-allowed;">
+                                    </div>
+                                    <div class="form-group half input-glass">
+                                        <label for="c-phone">Phone Number</label>
+                                        <input type="tel" id="c-phone" required placeholder="Enter phone number">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group half input-glass">
+                                        <label for="c-category">Incident Category</label>
+                                        <select id="c-category" required>
+                                            <option value="" disabled selected>Select Category...</option>
+                                            <option value="Theft">Theft / Burglary</option>
+                                            <option value="Harassment">Harassment</option>
+                                            <option value="Missing Person">Missing Person</option>
+                                            <option value="Cyber Crime">Cyber Crime / Fraud</option>
+                                            <option value="Noise">Noise Disturbance</option>
+                                            <option value="Other">Other Public Issue</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group half input-glass">
+                                        <label for="c-date">Incident Date</label>
+                                        <input type="date" id="c-date" required>
+                                    </div>
+                                </div>
+                                <div class="form-group input-glass">
+                                    <label for="c-location">Precise Location</label>
+                                    <input type="text" id="c-location" required placeholder="Landmarks, Street name, etc.">
+                                </div>
+                                <div class="form-group input-glass">
+                                    <label for="c-desc">Detailed Description</label>
+                                    <textarea id="c-desc" rows="5" required placeholder="Describe the incident details thoroughly. Who, what, when, where?"></textarea>
+                                </div>
+                                <div class="form-actions mt-40">
+                                    <button type="submit" class="btn btn-primary btn-glow btn-block p-15"><i class="fa-solid fa-paper-plane"></i> Submit Official Record</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Track Complaints Content (Citizen) -->
+                <div id="track-complaints-content" class="content-section hidden">
+                    <div class="card glass-card fade-in-up">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-map-location-dot" style="color: var(--brand-primary); margin-right: 10px;"></i> My Submitted Incidents</h3>
+                        </div>
+                        <div class="card-body">
+                            <div id="citizen-tracking-container" class="tracking-grid">
+                                <!-- JS injected tracking cards -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View Complaints Content -->
+                <div id="view-complaints-content" class="content-section hidden">
+                    <div class="card glass-card fade-in-up">
+                        <div class="card-header d-flex-between">
+                            <h3><i class="fa-solid fa-database" style="color: var(--brand-primary); margin-right: 10px;"></i> Active Cases Database</h3>
+                            <div class="search-box">
+                                <i class="fa-solid fa-search"></i>
+                                <input type="text" id="search-complaints" placeholder="Lookup ID, Name, or Category...">
+                            </div>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Case ID</th>
+                                            <th>Filed On</th>
+                                            <th>Citizen</th>
+                                            <th>Category</th>
+                                            <th>Location</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="complaints-table-body">
+                                        <!-- Rows injected by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div id="no-complaints-msg" class="empty-state hidden">
+                                <div class="empty-icon"><i class="fa-solid fa-folder-open"></i></div>
+                                <h3>No Records Found</h3>
+                                <p>There are no active incidents matching your criteria.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Content -->
+                <div id="settings-content" class="content-section hidden">
+                    <div class="card glass-card fade-in-up" style="max-width: 800px;">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-sliders" style="color: var(--brand-primary); margin-right: 10px;"></i> Account & App Settings</h3>
+                        </div>
+                        <div class="card-body">
+                            
+                            <div class="settings-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 30px;">
+                                <!-- Profile Features -->
+                                <div class="setting-block glass-card" style="padding: 25px; border-radius: 16px;">
+                                    <h4 style="margin-bottom: 15px; display: flex; align-items: center; gap: 10px;"><i class="fa-solid fa-bell" style="color: var(--brand-secondary)"></i> Notifications</h4>
+                                    <div class="form-group" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                                        <label style="margin: 0;">Email Alerts</label>
+                                        <input type="checkbox" checked style="width: 20px; height: 20px; accent-color: var(--brand-primary);">
+                                    </div>
+                                    <div class="form-group" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                                        <label style="margin: 0;">SMS Updates</label>
+                                        <input type="checkbox" checked style="width: 20px; height: 20px; accent-color: var(--brand-primary);">
+                                    </div>
+                                    <div class="form-group" style="display: flex; justify-content: space-between; align-items: center;">
+                                        <label style="margin: 0;">Marketing</label>
+                                        <input type="checkbox" style="width: 20px; height: 20px; accent-color: var(--brand-primary);">
+                                    </div>
+                                </div>
+
+                                <!-- Security Features -->
+                                <div class="setting-block glass-card" style="padding: 25px; border-radius: 16px;">
+                                    <h4 style="margin-bottom: 15px; display: flex; align-items: center; gap: 10px;"><i class="fa-solid fa-shield-halved" style="color: var(--success)"></i> Security Info</h4>
+                                    <div class="text-muted" style="font-size: 0.95rem; line-height: 1.6; margin-bottom: 15px;">
+                                        <strong>Last Login:</strong> Just now<br>
+                                        <strong>Session Policy:</strong> Clears on device log out<br>
+                                        <strong>Encryption:</strong> SSL Enabled
+                                    </div>
+                                    <button class="btn btn-outline btn-block"><i class="fa-solid fa-key"></i> Update Password</button>
+                                </div>
+                            </div>
+
+                            <hr style="border: none; border-top: 1px solid var(--border-color); margin: 30px 0;">
+
+                            <div class="setting-block">
+                                <h4 style="margin-bottom: 10px; color: var(--danger);"><i class="fa-solid fa-database"></i> Danger Zone: Database Management</h4>
+                                <p class="text-muted" style="margin-bottom: 20px; font-size: 0.95rem; line-height: 1.5;">Performing a factory reset will permanently erase all records from your local storage. The system will restore the original dummy cases upon next login.</p>
+                                <button class="btn btn-danger btn-glow" id="reset-app-btn"><i class="fa-solid fa-triangle-exclamation"></i> Factory Reset Database</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
